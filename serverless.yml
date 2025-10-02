@@ -1,0 +1,20 @@
+# "org" ensures this Service is used with the correct Serverless Framework Access Key.
+org: azhardevelopment
+# "service" is the name of this project. This will also be added to your AWS resource names.
+service: lambda-serverless
+
+provider:
+  name: aws
+  runtime: nodejs20.x
+  region: ap-south-1
+  environment:
+    MONGO_URI: 'mongodb+srv://azhardanish9:AzharLambda@cluster0.rdmwy7o.mongodb.net/'
+
+functions:
+  test:
+    handler: handler.testConnection
+    events:
+      - httpApi:
+          path: /test
+          method: get
+  
